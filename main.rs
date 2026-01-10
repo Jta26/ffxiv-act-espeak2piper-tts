@@ -88,11 +88,7 @@ fn main() -> io::Result<()> {
         return Ok(());
     }
 
-    let final_text = if text.contains("AoE") {
-        text_shims::get_replacement_text(&text)
-    } else {
-        text.clone()
-    };
+    let final_text = text_shims::get_replacement_text(&text);
 
     // ── Paths ──────────────────────────────────────────────────────────────
     let home = env::var("HOME").unwrap_or_default();
