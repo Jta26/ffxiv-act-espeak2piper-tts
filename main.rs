@@ -6,6 +6,8 @@ use std::path::Path;
 use std::process::{ Command, Stdio };
 use std::time::{ Instant };
 
+mod text_shims;
+
 const DEFAULT_MODEL_NAME: &str = "en_US-amy-medium";
 const DEFAULT_VOLUME_MAX: u32 = 65536;
 const DEFAULT_SPEED: u32 = 160;
@@ -86,9 +88,8 @@ fn main() -> io::Result<()> {
         return Ok(());
     }
 
-    // Special ACT test string
-    let final_text = if text == "Config Value: AoE" {
-        "A-O-E".to_string()
+    let final_text = if text.contains("AoE") {
+        text_shims::get_replacement_text(&text)
     } else {
         text.clone()
     };
